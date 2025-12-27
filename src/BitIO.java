@@ -2,12 +2,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/**
- * BitIO: минимальная реализация чтения/записи кодов фиксированной ширины.
- * Используем ширину 12 бит => коды 0..4095.
- * Важно: при записи в конце дописываются "паддинг-биты" нулями.
- * При чтении неполный код на хвосте считаем концом потока.
- */
 public final class BitIO {
 
     private BitIO() {}
@@ -22,7 +16,7 @@ public final class BitIO {
         }
 
         public void write(int value, int width) throws IOException {
-            // Пишем от старших бит к младшим (MSB first)
+            // Пишем от старших бит к младшим
             for (int i = width - 1; i >= 0; i--) {
                 int bit = (value >>> i) & 1;
                 currentByte = (currentByte << 1) | bit;
